@@ -10,6 +10,10 @@ ONE_LINER = (
 )
 
 
+def _raise_size_error(count: int, unit: str) -> None:
+    raise ValueError(f"Entry has {count} {unit}, exceeding the limit of {ENTRY_LIMIT}.")
+
+
 def validate_entry(text: str) -> None:
     """Check the contest and coordinator's output requirements."""
     if not text.strip():
@@ -19,15 +23,11 @@ def validate_entry(text: str) -> None:
 
     character_count = len(text)
     if character_count > ENTRY_LIMIT:
-        raise ValueError(
-            f"Entry has {character_count} characters, exceeding the limit of {ENTRY_LIMIT}."
-        )
+        _raise_size_error(character_count, "characters")
 
     utf8_byte_count = len(text.encode("utf-8"))
     if utf8_byte_count > ENTRY_LIMIT:
-        raise ValueError(
-            f"Entry has {utf8_byte_count} UTF-8 bytes, exceeding the limit of {ENTRY_LIMIT}."
-        )
+        _raise_size_error(utf8_byte_count, "UTF-8 bytes")
 
 
 def main() -> None:
