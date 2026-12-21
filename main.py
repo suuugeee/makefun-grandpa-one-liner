@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+OUTPUT_PATH = Path("/output/entry.txt")
 ENTRY_LIMIT = 120
 
 ONE_LINER = (
@@ -33,9 +34,8 @@ def validate_entry(text: str) -> None:
 def main() -> None:
     validate_entry(ONE_LINER)
 
-    output_path = Path("/output/entry.txt")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(ONE_LINER, encoding="utf-8")
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(ONE_LINER, encoding="utf-8")
 
 
 if __name__ == "__main__":
