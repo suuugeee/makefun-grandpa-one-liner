@@ -3,8 +3,8 @@
 from pathlib import Path
 
 ONE_LINER = (
-    "My new Bluetooth hearing aids paired to your grandma's GPS in church. "
-    'Forty minutes of "make a U-turn." Honestly, best sermon in years.'
+    "Kids, my hearing aids paired with Grandma's GPS in church. "
+    "Forty minutes of 'make a U-turn.' Best sermon in years."
 )
 
 
