@@ -16,10 +16,18 @@ def validate_entry(text: str) -> None:
         raise ValueError("Entry must not be blank.")
     if text.splitlines() != [text]:
         raise ValueError("Entry must be exactly one line.")
-    if len(text) > ENTRY_LIMIT:
-        raise ValueError(f"Entry exceeds the limit of {ENTRY_LIMIT} characters.")
-    if len(text.encode("utf-8")) > ENTRY_LIMIT:
-        raise ValueError(f"Entry exceeds the limit of {ENTRY_LIMIT} UTF-8 bytes.")
+
+    character_count = len(text)
+    if character_count > ENTRY_LIMIT:
+        raise ValueError(
+            f"Entry has {character_count} characters, exceeding the limit of {ENTRY_LIMIT}."
+        )
+
+    utf8_byte_count = len(text.encode("utf-8"))
+    if utf8_byte_count > ENTRY_LIMIT:
+        raise ValueError(
+            f"Entry has {utf8_byte_count} UTF-8 bytes, exceeding the limit of {ENTRY_LIMIT}."
+        )
 
 
 def main() -> None:
